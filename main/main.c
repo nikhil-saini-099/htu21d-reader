@@ -1,6 +1,7 @@
 
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 
 
 #include "driver/i2c_master.h"
@@ -8,12 +9,13 @@
 #include "esp_err.h"
 #include "freertos/FreeRTOS.h"
 
+
 #include "freertos/projdefs.h"
 #include "freertos/queue.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
 #include "esp_log.h"
-#include "portmacro.h"
+
 #include "sensor.h"
 #define timeout 200
 #define addr 0x40
@@ -30,21 +32,26 @@ typedef enum code{
 } Codes ;
 void reader()
 {
+      vTaskDelay(pdMS_TO_TICKS(20)) ;
       float  data ;
       Codes signal ;
       for(;;)
       {
             // what to read 
+             
             xQueuePeek(mailbox, &signal, portMAX_DELAY) ;
             switch (signal)
             {
             case  temp :
             { 
-                  tempread(&data);
+                  tempread(&data); // well ok 
                   if(xQueueSend(Qbuf, &data, pdMS_TO_TICKS(timeout)) != pdTRUE) 
                   {
+                        ESP_LOGI("task start ", "task notified ") ;
+                        
                         xTaskNotifyGive(logger_t) ;
                   }
+                  ESP_LOGI("queue temp  ", "item added  ") ;
                   break ;
             } 
             case hum :
@@ -52,8 +59,12 @@ void reader()
                   humread(&data);
                   if(xQueueSend(Qbuf, &data, pdMS_TO_TICKS(timeout)) != pdTRUE) 
                   {
+                        ESP_LOGI("task start ", "task notified ") ;
+                        
                         xTaskNotifyGive(logger_t) ;
+                        
                   }
+                  ESP_LOGI("queue hum", "item added  ") ;
                   break;
             }
             case corrupt :
@@ -61,50 +72,49 @@ void reader()
                   break; // for now on , i will update this later as project grow to handle corrupt value 
             }
             }
-            vTaskDelay(pdMS_TO_TICKS(1000)) ; // read every 1 sec 
+            vTaskDelay(pdMS_TO_TICKS(100)) ; // read every 1 sec 
       }
             
 }
 void logger()
-{
+{     
+      vTaskDelay(pdMS_TO_TICKS(10)) ;
       float value  ;
       float curr ; 
       Codes signaL ;
       for(;;)
       {
             ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+            ESP_LOGW("logger","logger start") ;
             value = 0 ;
             while(uxQueueMessagesWaiting(Qbuf) != 0)
             {
-                  xQueueReceive(Qbuf,&curr,0) ;
+                  xQueueReceive(Qbuf,&curr,10) ;
                   value += curr ;
             }
             value /= 5.0 ;
             xQueuePeek(mailbox,&signaL,0 );
             if(signaL == temp) ESP_LOGI("logger" , "temperature - %.2f",value);
-            if(signaL == hum) ESP_LOGI("logger" , "HUMIDITY  - %.2f",value);
+            else if(signaL == hum) ESP_LOGI("logger" , "HUMIDITY  - %.2f",value);
             else ESP_LOGW("logger", "mailbox corrupted ");
-            xQueueOverwrite(mailbox, 0 ) ; // for now only temperatur 
-           
+            signaL = (signaL == temp) ? hum : temp;
+            xQueueOverwrite(mailbox, &signaL ) ; 
       }
 }
-
- 
-
-
 void app_main(void) 
 {
-
+      Codes initial = hum ;
       Qbuf = xQueueCreate(Qlen , sizeof(float))  ;
       mailbox = xQueueCreate(1 , sizeof(Codes)) ;
-      xQueueSend(mailbox, 0, 10) ;  // initialse mailbox with temp - 0 , hum - 1 
+      xQueueSend(mailbox, &initial, 10) ;  // initialse mailbox with temp - 0 , hum - 1 
       i2c_init() ;
-      if(i2c_master_probe(bus ,addr , 30 ) != ESP_OK)
+      xQueueReset(Qbuf);
+      while((i2c_master_probe(bus ,addr , 3000 ) != ESP_OK))
       {
              ESP_LOGW("sensor", "device not found ") ;
-             return;
+             
       }
-
-
-
+      xTaskCreate(logger," printer ", 4096, NULL, 3, &logger_t) ;
+      xTaskCreate(reader," reader ", 4096, NULL, 2, &reader_t) ;
+      ESP_LOGE("app","tasks created ") ;
 }

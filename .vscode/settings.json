@@ -10,5 +10,6 @@
         "--query-driver=**",
         "--compile-commands-dir=c:\\Users\\sd198\\OneDrive\\Desktop\\embedded system\\practise\\task1\\build"
       ],
-      "idf.flashType": "UART"
+      "idf.flashType": "UART",
+      "idf.port": "COM3"
 }

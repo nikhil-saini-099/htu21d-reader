@@ -1,29 +1,35 @@
 #include "driver/i2c_master.h"
 #include "driver/i2c_types.h"
+#include "esp_log.h"
+#include "freertos/idf_additions.h"
+#include "freertos/projdefs.h"
 #include "sensor.h"
-#define scl_pin 8
-#define sda_pin 9
+#define scl_pin 17
+#define sda_pin 18
 #define addr 0x40
-#define speed 4000000
+#define speed 400000
 #define timeout 100
-#define TempMeas_cmd 0xE3
-#define HumMeas_cmd 0xE5
- 
-
-void i2c_init() {
-  i2c_master_bus_config_t mas1 = {.clk_source = I2C_CLK_SRC_DEFAULT,
+#define TempMeas_cmd 0xF3
+#define HumMeas_cmd 0xF5
+i2c_master_bus_handle_t bus = NULL;
+i2c_master_dev_handle_t dev = NULL;
+i2c_master_bus_config_t mas1 = {.clk_source = I2C_CLK_SRC_DEFAULT,
                                   .i2c_port = I2C_NUM_1,
                                   .scl_io_num = scl_pin,
                                   .sda_io_num = sda_pin,
                                   .flags.enable_internal_pullup = true
 
   };
-  i2c_device_config_t dev1 = {
+ i2c_device_config_t dev1 = {
       .dev_addr_length = I2C_ADDR_BIT_LEN_7,
       .device_address = addr,
       .scl_speed_hz = speed,
 
   };
+
+void i2c_init() {
+  
+  
   ESP_ERROR_CHECK(i2c_new_master_bus(&mas1, &bus));
   ESP_ERROR_CHECK(i2c_master_bus_add_device(bus, &dev1, &dev));
 }
@@ -42,13 +48,16 @@ esp_err_t sensor_read(uint8_t cmd, uint16_t *data) {
   if (err != ESP_OK)
     return err;
 // recieve value 
+  ESP_LOGW("read", "transmision completed") ;
+  vTaskDelay(pdMS_TO_TICKS(100)) ;
   uint8_t buf[3];
   esp_err_t er = i2c_master_receive(dev, buf, sizeof(buf), timeout);
   if (er != ESP_OK)
     return er;
+  ESP_LOGW("read", "recieved completed") ;
 // crc check 
   if (htu21dcrc(buf, 2) != buf[2])
-    ESP_ERR_INVALID_CRC;
+    return ESP_ERR_INVALID_CRC;
 
   *data = ((uint16_t)buf[0] << 8 | buf[1]) & 0xfffc;
   return ESP_OK;
@@ -64,7 +73,7 @@ esp_err_t tempread(float *temp)
 esp_err_t humread(float *hum)
 {
       uint16_t raw ;
-      esp_err_t err = sensor_read(TempMeas_cmd ,&raw );
+      esp_err_t err = sensor_read(HumMeas_cmd ,&raw );
       if(err != ESP_OK) return err ;
       float h = -6.0f + 125.0f * raw / 65536.0f;
     if (h < 0.0f)   h = 0.0f;

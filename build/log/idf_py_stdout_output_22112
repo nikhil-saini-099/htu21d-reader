@@ -1,0 +1,670 @@
+Command: C:\Espressif\tools\python\v5.5.5\venv\Scripts\python.exe C:\esp\v5.5.5\esp-idf\tools/idf_monitor.py -p COM3 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 C:\Users\sd198\OneDrive\Desktop\embedded system\practise\task1\build\task1.elf C:\Users\sd198\OneDrive\Desktop\embedded system\practise\task1\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\tools\python\v5.5.5\venv\Scripts\python.exe' 'C:\esp\v5.5.5\esp-idf\tools\idf.py' '-p' 'COM3'
+[0;32mI (103) esp_image: segment 3: paddr=00020020 vaddr=42000020 sizeESP-ROM:esp32s3-20210327[0m
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40377daa
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x14f0
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2eec
+entry 0x403c8924
+[0;32mI (24) boot: ESP-IDF v5.5.5 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Dec 29 2026 17:19:19[0m
+[0;32mI (25) boot: Multicore bootloader[0m
+[0;32mI (25) boot: chip revision: v0.2[0m
+[0;32mI (27) boot: efuse block revision: v1.4[0m
+[0;32mI (31) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (35) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32s3: SPI Flash Size : 2MB[0m
+[0;32mI (42) boot: Enabling RNG early entropy source...[0m
+[0;32mI (47) boot: Partition Table:[0m
+[0;32mI (50) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (69) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (75) boot: End of partition table[0m
+[0;32mI (79) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=0b380h ( 45952) map[0m
+[0;32mI (95) esp_image: segment 1: paddr=0001b3a8 vaddr=3fc92c00 size=02f40h ( 12096) load[0m
+[0;32mI (98) esp_image: segment 2: paddr=0001e2f0 vaddr=40374000 size=01d28h (  7464) load[0m
+[0;32mI (103) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=177d4h ( 96212) map[0m
+[0;32mI (126) esp_image: segment 4: paddr=000377fc vaddr=40375d28 size=0ce30h ( 52784) load[0m
+[0;32mI (138) esp_image: segment 5: paddr=00044634 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (145) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (145) boot: Disabling RNG early entropy source...[0m
+[0;32mI (156) cpu_start: Multicore app[0m
+[0;32mI (165) cpu_start: GPIO 44 and 43 are used as console UART I/O pins[0m
+[0;32mI (165) cpu_start: Pro cpu start user code[0m
+[0;32mI (166) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (167) app_init: Application information:[0m
+[0;32mI (171) app_init: Project name:     task1[0m
+[0;32mI (174) app_init: App version:      03a9791-dirty[0m
+[0;32mI (179) app_init: Compile time:     Dec 29 2026 16:54:45[0m
+[0;32mI (184) app_init: ELF file SHA256:  c0aab4468...[0m
+[0;32mI (188) app_init: ESP-IDF:          v5.5.5[0m
+[0;32mI (192) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (196) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (200) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (204) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (210) heap_init: At 3FC96458 len 000532B8 (332 KiB): RAM[0m
+[0;32mI (215) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (220) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (226) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (232) spi_flash: detected chip: generic[0m
+[0;32mI (235) spi_flash: flash io: dio[0m
+[0;33mW (237) spi_flash: Detected size(16384k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (250) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (256) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (263) main_task: Started on CPU0[0m
+[0;32mI (263) main_task: Calling app_main()[0m
+[0;33mW (273) sensor: device not found [0m
+[0;33mW (273) sensor: device not found [0m
+[0;33mW (273) sensor: device not found [0m
+[0;33mW (283) sensor: device not found [0m
+[0;33mW (283) sensor: device not found [0m
+[0;33mW (283) sensor: device not found [0m
+[0;33mW (283) sensor: device not found [0m
+[0;33mW (293) sensor: device not found [0m
+[0;33mW (293) sensor: device not found [0m
+[0;33mW (293) sensor: device not found [0m
+[0;33mW (303) sensor: device not found [0m
+[0;33mW (303) sensor: device not found [0m
+[0;33mW (303) sensor: device not found [0m
+[0;33mW (313) sensor: device not found [0m
+[0;33mW (313) sensor: device not found [0m
+[0;33mW (313) sensor: device not found [0m
+[0;33mW (313) sensor: device not found [0m
+[0;33mW (323) sensor: device not found [0m
+[0;33mW (323) sensor: device not found [0m
+[0;33mW (323) sensor: device not found [0m
+[0;33mW (333) sensor: device not found [0m
+[0;33mW (333) sensor: device not found [0m
+[0;33mW (333) sensor: device not found [0m
+[0;33mW (343) sensor: device not found [0m
+[0;33mW (343) sensor: device not found [0m
+[0;33mW (343) sensor: device not found [0m
+[0;33mW (353) sensor: device not found [0m
+[0;33mW (353) sensor: device not found [0m
+[0;33mW (353) sensor: device not found [0m
+[0;33mW (353) sensor: device not found [0m
+[0;33mW (363) sensor: device not found [0m
+[0;33mW (363) sensor: device not found [0m
+[0;33mW (363) sensor: device not found [0m
+[0;33mW (373) sensor: device not found [0m
+[0;33mW (373) sensor: device not found [0m
+[0;33mW (373) sensor: device not found [0m
+[0;33mW (383) sensor: device not found [0m
+[0;33mW (383) sensor: device not found [0m
+[0;33mW (383) sensor: device not found [0m
+[0;33mW (383) sensor: device not found [0m
+[0;33mW (393) sensor: device not found [0m
+[0;33mW (393) sensor: device not found [0m
+[0;33mW (393) sensor: device not found [0m
+[0;33mW (403) sensor: device not found [0m
+[0;33mW (403) sensor: device not found [0m
+[0;33mW (403) sensor: device not found [0m
+[0;33mW (413) sensor: device not found [0m
+[0;33mW (413) sensor: device not found [0m
+[0;33mW (413) sensor: device not found [0m
+[0;33mW (423) sensor: device not found [0m
+[0;33mW (423) sensor: device not found [0m
+[0;33mW (423) sensor: device not found [0m
+[0;33mW (423) sensor: device not found [0m
+[0;33mW (433) sensor: device not found [0m
+[0;33mW (433) sensor: device not found [0m
+[0;33mW (433) sensor: device not found [0m
+[0;33mW (443) sensor: device not found [0m
+[0;33mW (443) sensor: device not found [0m
+[0;33mW (443) sensor: device not found [0m
+[0;33mW (453) sensor: device not found [0m
+[0;33mW (453) sensor: device not found [0m
+[0;33mW (453) sensor: device not found [0m
+[0;33mW (453) sensor: device not found [0m
+[0;33mW (463) sensor: device not found [0m
+[0;33mW (463) sensor: device not found [0m
+[0;33mW (463) sensor: device not found [0m
+[0;33mW (473) sensor: device not found [0m
+[0;33mW (473) sensor: device not found [0m
+[0;33mW (473) sensor: device not found [0m
+[0;33mW (483) sensor: device not found [0m
+[0;33mW (483) sensor: device not found [0m
+[0;33mW (483) sensor: device not found [0m
+[0;33mW (483) sensor: device not found [0m
+[0;33mW (493) sensor: device not found [0m
+[0;33mW (493) sensor: device not found [0m
+[0;33mW (493) sensor: device not found [0m
+[0;33mW (503) sensor: device not found [0m
+[0;33mW (503) sensor: device not found [0m
+[0;33mW (503) sensor: device not found [0m
+[0;33mW (513) sensor: device not found [0m
+[0;33mW (513) sensor: device not found [0m
+[0;33mW (513) sensor: device not found [0m
+[0;33mW (523) sensor: device not found [0m
+[0;33mW (523) sensor: device not found [0m
+[0;33mW (523) sensor: device not found [0m
+[0;33mW (523) sensor: device not found [0m
+[0;33mW (533) sensor: device not found [0m
+[0;33mW (533) sensor: device not found [0m
+[0;33mW (533) sensor: device not found [0m
+[0;33mW (543) sensor: device not found [0m
+[0;33mW (543) sensor: device not found [0m
+[0;33mW (543) sensor: device not found [0m
+[0;33mW (553) sensor: device not found [0m
+[0;33mW (553) sensor: device not found [0m
+[0;33mW (553) sensor: device not found [0m
+[0;33mW (553) sensor: device not found [0m
+[0;33mW (563) sensor: device not found [0m
+[0;33mW (563) sensor: device not found [0m
+[0;33mW (563) sensor: device not found [0m
+[0;33mW (573) sensor: device not found [0m
+[0;33mW (573) sensor: device not found [0m
+[0;33mW (573) sensor: device not found [0m
+[0;33mW (583) sensor: device not found [0m
+[0;33mW (583) sensor: device not found [0m
+[0;33mW (583) sensor: device not found [0m
+[0;33mW (593) sensor: device not found [0m
+[0;33mW (593) sensor: device not found [0m
+[0;33mW (593) sensor: device not found [0m
+[0;33mW (593) sensor: device not found [0m
+[0;33mW (603) sensor: device not found [0m
+[0;33mW (603) sensor: device not found [0m
+[0;33mW (603) sensor: device not found [0m
+[0;33mW (613) sensor: device not found [0m
+[0;33mW (613) sensor: device not found [0m
+[0;33mW (613) sensor: device not found [0m
+[0;33mW (623) sensor: device not found [0m
+[0;33mW (623) sensor: device not found [0m
+[0;33mW (623) sensor: device not found [0m
+[0;33mW (623) sensor: device not found [0m
+[0;33mW (633) sensor: device not found [0m
+[0;33mW (633) sensor: device not found [0m
+[0;33mW (633) sensor: device not found [0m
+[0;33mW (643) sensor: device not found [0m
+[0;33mW (643) sensor: device not found [0m
+[0;33mW (643) sensor: device not found [0m
+[0;33mW (653) sensor: device not found [0m
+[0;33mW (653) sensor: device not found [0m
+[0;33mW (653) sensor: device not found [0m
+[0;33mW (663) sensor: device not found [0m
+[0;33mW (663) sensor: device not found [0m
+[0;33mW (663) sensor: device not found [0m
+[0;33mW (663) sensor: device not found [0m
+[0;33mW (673) sensor: device not found [0m
+[0;33mW (673) sensor: device not found [0m
+[0;33mW (673) sensor: device not found [0m
+[0;33mW (683) sensor: device not found [0m
+[0;33mW (683) sensor: device not found [0m
+[0;33mW (683) sensor: device not found [0m
+[0;33mW (693) sensor: device not found [0m
+[0;33mW (693) sensor: device not found [0m
+[0;33mW (693) sensor: device not found [0m
+[0;33mW (693) sensor: device not found [0m
+[0;33mW (703) sensor: device not found [0m
+[0;33mW (703) sensor: device not found [0m
+[0;33mW (703) sensor: device not found [0m
+[0;33mW (713) sensor: device not found [0m
+[0;33mW (713) sensor: device not found [0m
+[0;33mW (713) sensor: device not found [0m
+[0;33mW (723) sensor: device not found [0m
+[0;33mW (723) sensor: device not found [0m
+[0;33mW (723) sensor: device not found [0m
+[0;33mW (723) sensor: device not found [0m
+[0;33mW (733) sensor: device not found [0m
+[0;33mW (733) sensor: device not found [0m
+[0;33mW (733) sensor: device not found [0m
+[0;33mW (743) sensor: device not found [0m
+[0;33mW (743) sensor: device not found [0m
+[0;33mW (743) sensor: device not found [0m
+[0;33mW (753) sensor: device not found [0m
+[0;33mW (753) sensor: device not found [0m
+[0;33mW (753) sensor: device not found [0m
+[0;33mW (763) sensor: device not found [0m
+[0;33mW (763) sensor: device not found [0m
+[0;33mW (763) sensor: device not found [0m
+[0;33mW (763) sensor: device not found [0m
+[0;33mW (773) sensor: device not found [0m
+[0;33mW (773) sensor: device not found [0m
+[0;33mW (773) sensor: device not found [0m
+[0;33mW (783) sensor: device not found [0m
+[0;33mW (783) sensor: device not found [0m
+[0;33mW (783) sensor: device not found [0m
+[0;33mW (793) sensor: device not found [0m
+[0;33mW (793) sensor: device not found [0m
+[0;33mW (793) sensor: device not found [0m
+[0;33mW (793) sensor: device not found [0m
+[0;33mW (803) sensor: device not found [0m
+[0;33mW (803) sensor: device not found [0m
+[0;33mW (803) sensor: device not found [0m
+[0;33mW (813) sensor: device not found [0m
+[0;33mW (813) sensor: device not found [0m
+[0;33mW (813) sensor: device not found [0m
+[0;33mW (823) sensor: device not found [0m
+[0;33mW (823) sensor: device not found [0m
+[0;33mW (823) sensor: device not found [0m
+[0;33mW (833) sensor: device not found [0m
+[0;33mW (833) sensor: device not found [0m
+[0;33mW (833) sensor: device not found [0m
+[0;33mW (833) sensor: device not found [0m
+[0;33mW (843) sensor: device not found [0m
+[0;33mW (843) sensor: device not found [0m
+[0;33mW (843) sensor: device not found [0m
+[0;33mW (853) sensor: device not found [0m
+[0;33mW (853) sensor: device not found [0m
+[0;33mW (853) sensor: device not found [0m
+[0;33mW (863) sensor: device not found [0m
+[0;33mW (863) sensor: device not found [0m
+[0;33mW (863) sensor: device not found [0m
+[0;33mW (863) sensor: device not found [0m
+[0;33mW (873) sensor: device not found [0m
+[0;33mW (873) sensor: device not found [0m
+[0;33mW (873) sensor: device not found [0m
+[0;33mW (883) sensor: device not found [0m
+[0;33mW (883) sensor: device not found [0m
+[0;33mW (883) sensor: device not found [0m
+[0;33mW (893) sensor: device not found [0m
+[0;33mW (893) sensor: device not found [0m
+[0;33mW (893) sensor: device not found [0m
+[0;33mW (903) sensor: device not found [0m
+[0;33mW (903) sensor: device not found [0m
+[0;33mW (903) sensor: device not found [0m
+[0;33mW (903) sensor: device not found [0m
+[0;33mW (913) sensor: device not found [0m
+[0;33mW (913) sensor: device not found [0m
+[0;33mW (913) sensor: device not found [0m
+[0;33mW (923) sensor: device not found [0m
+[0;33mW (923) sensor: device not found [0m
+[0;33mW (923) sensor: device not found [0m
+[0;33mW (933) sensor: device not found [0m
+[0;33mW (933) sensor: device not found [0m
+[0;33mW (933) sensor: device not found [0m
+[0;33mW (933) sensor: device not found [0m
+[0;33mW (943) sensor: device not found [0m
+[0;33mW (943) sensor: device not found [0m
+[0;33mW (943) sensor: device not found [0m
+[0;33mW (953) sensor: device not found [0m
+[0;33mW (953) sensor: device not found [0m
+[0;33mW (953) sensor: device not found [0m
+[0;33mW (963) sensor: device not found [0m
+[0;33mW (963) sensor: device not found [0m
+[0;33mW (963) sensor: device not found [0m
+[0;33mW (963) sensor: device not found [0m
+[0;33mW (973) sensor: device not found [0m
+[0;33mW (973) sensor: device not found [0m
+[0;33mW (973) sensor: device not found [0m
+[0;33mW (983) sensor: device not found [0m
+[0;33mW (983) sensor: device not found [0m
+[0;33mW (983) sensor: device not found [0m
+[0;33mW (993) sensor: device not found [0m
+[0;33mW (993) sensor: device not found [0m
+[0;33mW (993) sensor: device not found [0m
+[0;33mW (1003) sensor: device not found [0m
+[0;33mW (1003) sensor: device not found [0m
+[0;33mW (1003) sensor: device not found [0m
+[0;33mW (1003) sensor: device not found [0m
+[0;33mW (1013) sensor: device not found [0m
+[0;33mW (1013) sensor: device not found [0m
+[0;33mW (1013) sensor: device not found [0m
+[0;33mW (1023) sensor: device not found [0m
+[0;33mW (1023) sensor: device not found [0m
+[0;33mW (1023) sensor: device not found [0m
+[0;33mW (1033) sensor: device not found [0m
+[0;33mW (1033) sensor: device not found [0m
+[0;33mW (1033) sensor: device not found [0m
+[0;33mW (1043) sensor: device not found [0m
+[0;33mW (1043) sensor: device not found [0m
+[0;33mW (1043) sensor: device not found [0m
+[0;33mW (1053) sensor: device not found [0m
+[0;33mW (1053) sensor: device not found [0m
+[0;33mW (1053) sensor: device not found [0m
+[0;33mW (1053) sensor: device not found [0m
+[0;33mW (1063) sensor: device not found [0m
+[0;33mW (1063) sensor: device not found [0m
+[0;33mW (1063) sensor: device not found [0m
+[0;33mW (1073) sensor: device not found [0m
+[0;33mW (1073) sensor: device not found [0m
+[0;33mW (1073) sensor: device not found [0m
+[0;33mW (1083) sensor: device not found [0m
+[0;33mW (1083) sensor: device not found [0m
+[0;33mW (1083) sensor: device not found [0m
+[0;33mW (1093) sensor: device not found [0m
+[0;33mW (1093) sensor: device not found [0m
+[0;33mW (1093) sensor: device not found [0m
+[0;33mW (1103) sensor: device not found [0m
+[0;33mW (1103) sensor: device not found [0m
+[0;33mW (1103) sensor: device not found [0m
+[0;33mW (1103) sensor: device not found [0m
+[0;33mW (1113) sensor: device not found [0m
+[0;33mW (1113) sensor: device not found [0m
+[0;33mW (1113) sensor: device not found [0m
+[0;33mW (1123) sensor: device not found [0m
+[0;33mW (1123) sensor: device not found [0m
+[0;33mW (1123) sensor: device not found [0m
+[0;33mW (1133) sensor: device not found [0m
+[0;33mW (1133) sensor: device not found [0m
+[0;33mW (1133) sensor: device not found [0m
+[0;33mW (1143) sensor: device not found [0m
+[0;33mW (1143) sensor: device not found [0m
+[0;33mW (1143) sensor: device not found [0m
+[0;33mW (1153) sensor: device not found [0m
+[0;33mW (1153) sensor: device not found [0m
+[0;33mW (1153) sensor: device not found [0m
+[0;33mW (1153) sensor: device not found [0m
+[0;33mW (1163) sensor: device not found [0m
+[0;33mW (1163) sensor: device not found [0m
+[0;33mW (1163) sensor: device not found [0m
+[0;33mW (1173) sensor: device not found [0m
+[0;33mW (1173) sensor: device not found [0m
+[0;33mW (1173) sensor: device not found [0m
+[0;33mW (1183) sensor: device not found [0m
+[0;33mW (1183) sensor: device not found [0m
+[0;33mW (1183) sensor: device not found [0m
+[0;33mW (1193) sensor: device not found [0m
+[0;33mW (1193) sensor: device not found [0m
+[0;33mW (1193) sensor: device not found [0m
+[0;33mW (1203) sensor: device not found [0m
+[0;33mW (1203) sensor: device not found [0m
+[0;33mW (1203) sensor: device not found [0m
+[0;33mW (1203) sensor: device not found [0m
+[0;33mW (1213) sensor: device not found [0m
+[0;33mW (1213) sensor: device not found [0m
+[0;33mW (1213) sensor: device not found [0m
+[0;33mW (1223) sensor: device not found [0m
+[0;33mW (1223) sensor: device not found [0m
+[0;33mW (1223) sensor: device not found [0m
+[0;33mW (1233) sensor: device not found [0m
+[0;33mW (1233) sensor: device not found [0m
+[0;33mW (1233) sensor: device not found [0m
+[0;33mW (1243) sensor: device not found [0m
+[0;33mW (1243) sensor: device not found [0m
+[0;33mW (1243) sensor: device not found [0m
+[0;33mW (1253) sensor: device not found [0m
+[0;33mW (1253) sensor: device not found [0m
+[0;33mW (1253) sensor: device not found [0m
+[0;33mW (1253) sensor: device not found [0m
+[0;33mW (1263) sensor: device not found [0m
+[0;33mW (1263) sensor: device not found [0m
+[0;33mW (1263) sensor: device not found [0m
+[0;33mW (1273) sensor: device not found [0m
+[0;33mW (1273) sensor: device not found [0m
+[0;33mW (1273) sensor: device not found [0m
+[0;33mW (1283) sensor: device not found [0m
+[0;33mW (1283) sensor: device not found [0m
+[0;33mW (1283) sensor: device not found [0m
+[0;33mW (1293) sensor: device not found [0m
+[0;33mW (1293) sensor: device not found [0m
+[0;33mW (1293) sensor: device not found [0m
+[0;33mW (1303) sensor: device not found [0m
+[0;33mW (1303) sensor: device not found [0m
+[0;33mW (1303) sensor: device not found [0m
+[0;33mW (1303) sensor: device not found [0m
+[0;33mW (1313) sensor: device not found [0m
+[0;33mW (1313) sensor: device not found [0m
+[0;33mW (1313) sensor: device not found [0m
+[0;33mW (1323) sensor: device not found [0m
+[0;33mW (1323) sensor: device not found [0m
+[0;33mW (1323) sensor: device not found [0m
+[0;33mW (1333) sensor: device not found [0m
+[0;33mW (1333) sensor: device not found [0m
+[0;33mW (1333) sensor: device not found [0m
+[0;33mW (1343) sensor: device not found [0m
+[0;33mW (1343) sensor: device not found [0m
+[0;33mW (1343) sensor: device not found [0m
+[0;33mW (1353) sensor: device not found [0m
+[0;33mW (1353) sensor: device not found [0m
+[0;33mW (1353) sensor: device not found [0m
+[0;33mW (1353) sensor: device not found [0m
+[0;33mW (1363) sensor: device not found [0m
+[0;33mW (1363) sensor: device not found [0m
+[0;33mW (1363) sensor: device not found [0m
+[0;33mW (1373) sensor: device not found [0m
+[0;33mW (1373) sensor: device not found [0m
+[0;33mW (1373) sensor: device not found [0m
+[0;33mW (1383) sensor: device not found [0m
+[0;33mW (1383) sensor: device not found [0m
+[0;33mW (1383) sensor: device not found [0m
+[0;33mW (1393) sensor: device not found [0m
+[0;33mW (1393) sensor: device not found [0m
+[0;33mW (1393) sensor: device not found [0m
+[0;33mW (1403) sensor: device not found [0m
+[0;33mW (1403) sensor: device not found [0m
+[0;33mW (1403) sensor: device not found [0m
+[0;33mW (1403) sensor: device not found [0m
+[0;33mW (1413) sensor: device not found [0m
+[0;33mW (1413) sensor: device not found [0m
+[0;33mW (1413) sensor: device not found [0m
+[0;33mW (1423) sensor: device not found [0m
+[0;33mW (1423) sensor: device not found [0m
+[0;33mW (1423) sensor: device not found [0m
+[0;33mW (1433) sensor: device not found [0m
+[0;33mW (1433) sensor: device not found [0m
+[0;33mW (1433) sensor: device not found [0m
+[0;33mW (1443) sensor: device not found [0m
+[0;33mW (1443) sensor: device not found [0m
+[0;33mW (1443) sensor: device not found [0m
+[0;33mW (1453) sensor: device not found [0m
+[0;33mW (1453) sensor: device not found [0m
+[0;33mW (1453) sensor: device not found [0m
+[0;33mW (1453) sensor: device not found [0m
+[0;33mW (1463) sensor: device not found [0m
+[0;33mW (1463) sensor: device not found [0m
+[0;33mW (1463) sensor: device not found [0m
+[0;33mW (1473) sensor: device not found [0m
+[0;33mW (1473) sensor: device not found [0m
+[0;33mW (1473) sensor: device not found [0m
+[0;33mW (1483) sensor: device not found [0m
+[0;33mW (1483) sensor: device not found [0m
+[0;33mW (1483) sensor: device not found [0m
+[0;33mW (1493) sensor: device not found [0m
+[0;33mW (1493) sensor: device not found [0m
+[0;33mW (1493) sensor: device not found [0m
+[0;33mW (1503) sensor: device not found [0m
+[0;33mW (1503) sensor: device not found [0m
+[0;33mW (1503) sensor: device not found [0m
+[0;33mW (1503) sensor: device not found [0m
+[0;33mW (1513) sensor: device not found [0m
+[0;33mW (1513) sensor: device not found [0m
+[0;33mW (1513) sensor: device not found [0m
+[1;31mE (1523) app: tasks created [0m
+[0;32mI (1523) main_task: Returned from app_main()[0m
+[0;33mW (1843) read: transmision completed[0m
+[0;33mW (2043) read: transmision completed[0m
+[0;33mW (2543) read: transmision completed[0m
+[0;33mW (2643) read: recieved completed[0m
+[0;33mW (2743) read: transmision completed[0m
+[0;33mW (2843) read: recieved completed[0m
+[0;33mW (2943) read: transmision completed[0m
+[0;33mW (3043) read: recieved completed[0m
+[0;33mW (3143) read: transmision completed[0m
+[0;33mW (3243) read: recieved completed[0m
+[0;33mW (3343) read: transmision completed[0m
+[0;33mW (3443) read: recieved completed[0m
+[0;33mW (3543) read: transmision completed[0m
+[0;33mW (3643) read: recieved completed[0m
+[0;33mW (3743) read: transmision completed[0m
+[0;33mW (3843) read: recieved completed[0m
+[0;33mW (3943) read: transmision completed[0m
+[0;33mW (4143) read: transmision completed[0m
+[0;33mW (4343) read: transmision completed[0m
+[0;33mW (4443) read: recieved completed[0m
+[0;33mW (4543) read: transmision completed[0m
+[0;33mW (4643) read: recieved completed[0m
+[0;33mW (4743) read: transmision completed[0m
+[0;33mW (4843) read: recieved completed[0m
+[0;33mW (4943) read: transmision completed[0m
+[0;33mW (5043) read: recieved completed[0m
+[0;33mW (5143) read: transmision completed[0m
+[0;33mW (5243) read: recieved completed[0m
+[0;33mW (5343) read: transmision completed[0m
+[0;33mW (5443) read: recieved completed[0m
+[0;33mW (5543) read: transmision completed[0m
+[0;33mW (5643) read: recieved completed[0m
+[0;33mW (5743) read: transmision completed[0m
+[0;33mW (5843) read: recieved completed[0m
+[0;33mW (5943) read: transmision completed[0m
+[0;33mW (6043) read: recieved completed[0m
+[0;33mW (6143) read: transmision completed[0m
+[0;33mW (6243) read: recieved completed[0m
+[0;33mW (6343) read: transmision completed[0m
+[0;33mW (6443) read: recieved completed[0m
+[0;33mW (6543) read: transmision completed[0m
+[0;33mW (6643) read: recieved completed[0m
+[0;33mW (6743) read: transmision completed[0m
+[0;33mW (6843) read: recieved completed[0m
+[0;33mW (6943) read: transmision completed[0m
+[0;33mW (7043) read: recieved completed[0m
+[0;33mW (7143) read: transmision completed[0m
+[0;33mW (7243) read: recieved completed[0m
+[0;33mW (7343) read: transmision completed[0m
+[0;33mW (7443) read: recieved completed[0m
+[0;33mW (7543) read: transmision completed[0m
+[0;33mW (7643) read: recieved completed[0m
+[0;33mW (7743) read: transmision completed[0m
+[0;33mW (7843) read: recieved completed[0m
+[0;33mW (7943) read: transmision completed[0m
+[0;33mW (8043) read: recieved completed[0m
+[0;33mW (8143) read: transmision completed[0m
+[0;33mW (8243) read: recieved completed[0m
+[0;33mW (8343) read: transmision completed[0m
+[0;33mW (8443) read: recieved completed[0m
+[0;33mW (8543) read: transmision completed[0m
+[0;33mW (8643) read: recieved completed[0m
+[0;33mW (8743) read: transmision completed[0m
+[0;33mW (8843) read: recieved completed[0m
+[0;33mW (8943) read: transmision completed[0m
+[0;33mW (9043) read: recieved completed[0m
+[0;33mW (9143) read: transmision completed[0m
+[0;33mW (9243) read: recieved completed[0m
+[0;33mW (9343) read: transmision completed[0m
+[0;33mW (9443) read: recieved completed[0m
+[0;33mW (9543) read: transmision completed[0m
+[0;33mW (9643) read: recieved completed[0m
+[0;33mW (9743) read: transmision completed[0m
+[0;33mW (9843) read: recieved completed[0m
+[0;33mW (9943) read: transmision completed[0m
+[0;33mW (10043) read: recieved completed[0m
+[0;33mW (10143) read: transmision completed[0m
+[0;33mW (10243) read: recieved completed[0m
+[0;33mW (10343) read: transmision completed[0m
+[0;33mW (10443) read: recieved completed[0m
+[0;33mW (10543) read: transmision completed[0m
+[0;33mW (10643) read: recieved completed[0m
+[0;33mW (10743) read: transmision completed[0m
+[0;33mW (10843) read: recieved completed[0m
+[0;33mW (10943) read: transmision completed[0m
+[0;33mW (11043) read: recieved completed[0m
+[0;33mW (11143) read: transmision completed[0m
+[0;33mW (11243) read: recieved completed[0m
+[0;33mW (11343) read: transmision completed[0m
+[0;33mW (11443) read: recieved completed[0m
+[0;33mW (11543) read: transmision completed[0m
+[0;33mW (11643) read: recieved completed[0m
+[0;33mW (11743) read: transmision completed[0m
+[0;33mW (11843) read: recieved completed[0m
+[0;33mW (11943) read: transmision completed[0m
+[0;33mW (12043) read: recieved completed[0m
+[0;33mW (12143) read: transmision completed[0m
+[0;33mW (12243) read: recieved completed[0m
+[0;33mW (12343) read: transmision completed[0m
+[0;33mW (12443) read: recieved completed[0m
+[0;33mW (12543) read: transmision completed[0m
+[0;33mW (12643) read: recieved completed[0m
+[0;33mW (12743) read: transmision completed[0m
+[0;33mW (12843) read: recieved completed[0m
+[0;33mW (12943) read: transmision completed[0m
+[0;33mW (13043) read: recieved completed[0m
+[0;33mW (13143) read: transmision completed[0m
+[0;33mW (13243) read: recieved completed[0m
+[0;33mW (13343) read: transmision completed[0m
+[0;33mW (13443) read: recieved completed[0m
+[0;33mW (13543) read: transmision completed[0m
+[0;33mW (13643) read: recieved completed[0m
+[0;33mW (13743) read: transmision completed[0m
+[0;33mW (13843) read: recieved completed[0m
+[0;33mW (13943) read: transmision completed[0m
+[0;33mW (14043) read: recieved completed[0m
+[0;33mW (14143) read: transmision completed[0m
+[0;33mW (14243) read: recieved completed[0m
+[0;33mW (14343) read: transmision completed[0m
+[0;33mW (14443) read: recieved completed[0m
+[0;33mW (14543) read: transmision completed[0m
+[0;33mW (14643) read: recieved completed[0m
+[0;33mW (14743) read: transmision completed[0m
+[0;33mW (14843) read: recieved completed[0m
+[0;33mW (14943) read: transmision completed[0m
+[0;33mW (15043) read: recieved completed[0m
+[0;33mW (15143) read: transmision completed[0m
+[0;33mW (15243) read: recieved completed[0m
+[0;33mW (15343) read: transmision completed[0m
+[0;33mW (15443) read: recieved completed[0m
+[0;33mW (15543) read: transmision completed[0m
+[0;33mW (15643) read: recieved completed[0m
+[0;33mW (15743) read: transmision completed[0m
+[0;33mW (15843) read: recieved completed[0m
+[0;33mW (15943) read: transmision completed[0m
+[0;33mW (16043) read: recieved completed[0m
+[0;33mW (16143) read: transmision completed[0m
+[0;33mW (16243) read: recieved completed[0m
+[0;33mW (16343) read: transmision completed[0m
+[0;33mW (16443) read: recieved completed[0m
+[0;33mW (16543) read: transmision completed[0m
+[0;33mW (16643) read: recieved completed[0m
+[0;33mW (16743) read: transmision completed[0m
+[0;33mW (16843) read: recieved completed[0m
+[0;33mW (16943) read: transmision completed[0m
+[0;33mW (17043) read: recieved completed[0m
+[0;33mW (17143) read: transmision completed[0m
+[0;33mW (17243) read: recieved completed[0m
+[0;33mW (17343) read: transmision completed[0m
+[0;33mW (17443) read: recieved completed[0m
+[0;33mW (17543) read: transmision completed[0m
+[0;33mW (17643) read: recieved completed[0m
+[0;33mW (17743) read: transmision completed[0m
+[0;33mW (17843) read: recieved completed[0m
+[0;33mW (17943) read: transmision completed[0m
+[0;33mW (18043) read: recieved completed[0m
+[0;33mW (18143) read: transmision completed[0m
+[0;33mW (18243) read: recieved completed[0m
+[0;33mW (18343) read: transmision completed[0m
+[0;33mW (18443) read: recieved completed[0m
+[0;33mW (18543) read: transmision completed[0m
+[0;33mW (18643) read: recieved completed[0m
+[0;33mW (18743) read: transmision completed[0m
+[0;33mW (18843) read: recieved completed[0m
+[0;33mW (18943) read: transmision completed[0m
+[0;33mW (19043) read: recieved completed[0m
+[0;33mW (19143) read: transmision completed[0m
+[0;33mW (19243) read: recieved completed[0m
+[0;33mW (19343) read: transmision completed[0m
+[0;33mW (19443) read: recieved completed[0m
+[0;33mW (19543) read: transmision completed[0m
+[0;33mW (19643) read: recieved completed[0m
+[0;33mW (19743) read: transmision completed[0m
+[0;33mW (19843) read: recieved completed[0m
+[0;33mW (19943) read: transmision completed[0m
+[0;33mW (20043) read: recieved completed[0m
+[0;33mW (20143) read: transmision completed[0m
+[0;33mW (20243) read: recieved completed[0m
+[0;33mW (20343) read: transmision completed[0m
+[0;33mW (20443) read: recieved completed[0m
+[0;33mW (20543) read: transmision completed[0m
+[0;33mW (20643) read: recieved completed[0m
+[0;33mW (20743) read: transmision completed[0m
+[0;33mW (20843) read: recieved completed[0m
+[0;33mW (20943) read: transmision completed[0m
+[0;33mW (21043) read: recieved completed[0m
+[0;33mW (21143) read: transmision completed[0m
+[0;33mW (21243) read: recieved completed[0m
+[0;33mW (21343) read: transmision completed[0m
+[0;33mW (21443) read: recieved completed[0m
+[0;33mW (21543) read: transmision completed[0m
+[0;33mW (21643) read: recieved completed[0m
+[0;33mW (21743) read: transmision completed[0m
+[0;33mW (21843) read: recieved completed[0m
+[0;33mW (21943) read: transmision completed[0m
+[0;33mW (22043) read: recieved completed[0m
+[0;33mW (22143) read: transmision completed[0m
+[0;33mW (22243) read: recieved completed[0m
+[0;33mW (22343) read: transmision completed[0m
+[0;33mW (22443) read: recieved completed[0m
+[0;33mW (22543) read: transmision completed[0m
+[0;33mW (22643) read: recieved completed[0m
