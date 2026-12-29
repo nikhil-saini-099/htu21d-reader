@@ -95,7 +95,7 @@ void logger()
 void app_main(void) 
 {
 
-      Qbuf = xQueueCreate(Qlen , sizeof(float)) ;
+      Qbuf = xQueueCreate(Qlen , sizeof(float))  ;
       mailbox = xQueueCreate(1 , sizeof(Codes)) ;
       xQueueSend(mailbox, 0, 10) ;  // initialse mailbox with temp - 0 , hum - 1 
       i2c_init() ;
@@ -104,7 +104,7 @@ void app_main(void)
              ESP_LOGW("sensor", "device not found ") ;
              return;
       }
-      
+
 
 
 }
